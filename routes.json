@@ -1,0 +1,10 @@
+{
+  "relays": [],
+  "clean_ips": {},
+  "doh": [
+    "https://1.1.1.1/dns-query?type=A&name=",
+    "https://8.8.8.8/resolve?type=A&name=",
+    "https://1.0.0.1/dns-query?type=A&name=",
+    "https://8.8.4.4/resolve?type=A&name="
+  ]
+}
