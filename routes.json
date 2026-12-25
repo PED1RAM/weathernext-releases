@@ -7,5 +7,5 @@
     "https://1.0.0.1/dns-query?type=A&name=",
     "https://8.8.4.4/resolve?type=A&name="
   ],
-  "updated_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  "updated_at": "2026-12-25T14:10:53Z"
 }
