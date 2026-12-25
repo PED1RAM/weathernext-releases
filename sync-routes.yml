@@ -1,0 +1,44 @@
+name: Sync Network Routes
+
+on:
+  # Uncomment the schedule below once relays or clean_ips are populated:
+  # schedule:
+  #   - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout weathernext-releases
+        uses: actions/checkout@v4
+
+      - name: Update routes.json
+        run: |
+          UPDATED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          cat << EOF > routes.json
+          {
+            "relays": [],
+            "clean_ips": {},
+            "doh": [
+              "https://1.1.1.1/dns-query?type=A&name=",
+              "https://8.8.8.8/resolve?type=A&name=",
+              "https://1.0.0.1/dns-query?type=A&name=",
+              "https://8.8.4.4/resolve?type=A&name="
+            ],
+            "updated_at": "${UPDATED_AT}"
+          }
+          EOF
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add routes.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sync routes.json via GitHub Actions"
+            git push
+          fi
